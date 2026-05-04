@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Fieldset and Legend</title>
+</head>
+
+<body>
+    <div class="main-border">
+        <h1 style="text-align: center;">Fieldset and Legend Example</h1>
+        <form>
+            <fieldset>
+                <legend>Name Details</legend>
+                <p>
+                    <label for="favname">Favorite Name:</label>
+                    <input type="text" id="favname" name="favname">
+                </p>
+                <p>
+                    <label for="curname">Current Name:</label>
+                    <input type="text" id="curname" name="curname">
+                </p>
+                <p>
+                    <label for="nextname">Your Next Name:</label>
+                    <input type="text" id="nextname" name="nextname">
+                </p>
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>Address Details</legend>
+                <p>
+                    <label for="address">Your Address:</label>
+                    <select id="address" name="address">
+                        <option value="earth">Earth</option>
+                        <option value="mp">MP</option>
+                        <option value="up">UP</option>
+                        <option value="tn">TN</option>
+                    </select>
+                </p>
+                <p>
+                    Like It?
+                    <input type="radio" id="yes" name="likeit" value="yes">
+                    <label for="yes">Yes</label>
+                    <input type="radio" id="no" name="likeit" value="no">
+                    <label for="no">No</label>
+                </p>
+            </fieldset>
+            <br>
+            <input type="submit" value="Send Away!">
+        </form>
+    </div>
+</body>
+
+</html>

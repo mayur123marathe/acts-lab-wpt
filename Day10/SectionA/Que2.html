@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #outer-box{
+            height: 600px;
+            width: 600px;
+            background-color: aliceblue;
+            position: relative;
+        }
+        #box{
+            height: 100px;
+            width: 100px;
+            background-color: rgb(134, 134, 134);
+            position:absolute;
+            border-radius: 40%;
+        }
+    </style>
+</head>
+<body>
+    <div id="outer-box">
+        <div id="box"></div>
+    </div>
+    <button id="button">Click Here</button>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+
+        $("#button").click(function(){
+            console.log("helo")
+            $("#box").animate({left: "500px"}, "slow").animate({top: "500px"}, "slow").animate({left: "0px"}, "slow").animate({top: "0px"}, "slow")
+        })
+
+    </script>
+</body>
+</html>

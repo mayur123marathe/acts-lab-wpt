@@ -1,0 +1,19 @@
+import fs from 'fs/promises';
+
+// var readline = require("readline")
+import  readline  from 'readline';
+
+var inp = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+})
+
+inp.question("Enter Numbers", function(numbers){
+    fs.writeFile("numsList.txt", numbers)
+    // console.log(numbers.split(" ").map(num => Number(num)))
+})
+
+var nums =fs.readFile("numsList.txt")
+
+nums.split(" ").map(num => Number(num)).reduce((arr,accum)=> arr+accum, 0)
+console.log(nums)

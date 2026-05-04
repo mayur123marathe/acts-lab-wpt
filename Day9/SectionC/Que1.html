@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #outer-input-div{
+        display: flex;
+        flex-direction: column;
+        width: 30vw;
+        height: 200px;
+        gap: 10px;
+        
+    }
+    #to-do{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 50vw;
+        height: 30vh;
+        gap: 10px;
+        background-color: antiquewhite;
+
+    }
+    #todo-list{
+        min-height: 70vh;
+        width: 100%;
+        background-color: aqua;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding-top: 10px;
+    }
+    #todo-list-heading{
+
+    }
+
+    .todo-cart{
+        border: 1px solid black;
+        padding: 10px;
+        display: flex;
+        flex-direction: column ;
+        justify-content: center;
+        align-items: center;
+        width: 60%;
+    }
+    .todo-list-description{
+        width: fit-content;
+        text-align: center;
+    }
+    .todo-status{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+    }
+    .todo-list-status{
+        font-size: larger;
+        font-weight: 700;
+    }
+    </style>
+</head>
+<body>
+
+    <form id="to-do">
+        <div id="outer-input-div">
+            <input id="task-name" placeholder="Enter Tast Name" type="text" value="DSA">
+            <textarea id="task-description" placeholder="Enter Tast Description" type="text" rows="5">Do the 3rd assignment aosyd iausyd asitd astd asytd as iuyasd ouyas d asdu asud asd</textarea>
+        <div class="todo-status">
+            <p>Done</p>
+            <input type="checkbox" id="status">
+            </div>
+        <button type="submit">Submit</button></div>
+    </form>
+
+    <div id="todo-list">
+        <div class="todo-cart">
+            <H1 class="todo-list-heading">heading</H1>
+            <p class="todo-list-description">para</p>
+            <div class="todo-status">
+                <p>Status</p>
+                <p class="todo-list-status">Done</p>
+            </div>
+            <div>
+                <button class="delete-todo">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+    var tasks = [];
+
+    class Task {
+        constructor(taskName, taskDescription, status) {
+            this.taskName = taskName;
+            this.taskDescription = taskDescription;
+            this.isDone = status;
+        }
+    }
+
+   
+    $("#to-do").on("submit", function(e) {
+        e.preventDefault();
+
+        
+        var taskName = $("#task-name").val();
+        var taskDescription = $("#task-description").val();
+        var status = $("#status").is(":checked");
+
+        var obj1 = new Task(taskName, taskDescription, status);
+        tasks.push(obj1);
+        
+        renderList();
+        this.reset(); 
+    });
+
+
+    $("#todo-list").on("click", ".delete-todo", function() {
+        var index = $(this).data("index");
+        tasks.splice(index, 1);
+        renderList();
+    });
+
+
+    function renderList() {
+        var todoListHtml = "";
+
+        tasks.forEach((task, index) => {
+            todoListHtml += `
+                <div class="todo-cart">
+                    <h3 class="todo-list-heading">${task.taskName}</h3>
+                    <p class="todo-list-description">${task.taskDescription}</p>
+                    <div class="todo-status">
+                        <p>Status</p>
+                        <p class="todo-list-status">${task.isDone ? "Done" : "Due"}</p>
+                    </div>
+                    <div>
+                        <button class="delete-todo" data-index="${index}">Delete</button>
+                    </div>
+                </div>`;
+        });
+        
+        $("#todo-list").html(todoListHtml);
+    }
+</script>
+</body>
+</html>

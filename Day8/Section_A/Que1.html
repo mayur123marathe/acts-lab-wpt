@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .main{
+            width: 50vw;
+            height: 50vh;
+            padding: 50px;
+            gap: 10 px;
+            background-color: antiquewhite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid red;
+        }
+        #employee-form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+   
+
+</head>
+<body>
+    <div class="main">
+        <form id="employee-form">
+            <input id="input-name" placeholder="Enter Name Here" name="name" type="text">
+            <input id="input-email" placeholder="Enter Email" name="email" type="email">
+            <input id="input-salary" placeholder="Enter Salary Here" name="name" type="number">
+            <input id="input-dept" placeholder="Enter Department Here" name="name" type="text">
+            <button id="input-submit" type="submit">Submit</button> 
+        </form>
+    </div>
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+     <script>
+
+        class Employee{
+
+            constructor(name, email, salary,department){
+                this.name = name,
+                this.email = email,
+                this.salary = salary,
+                this.department = department
+            }
+
+            calculateTax() {
+                console.log("Tax is " + this.salary*0.2)
+                
+            }
+
+
+        }
+
+        let form = document.getElementById("employee-form");
+
+        form.addEventListener("submit", (e)=>{
+            e.preventDefault()
+            
+            let name = document.getElementById("input-name").value
+            let email = document.getElementById("input-email").value
+            let salary = document.getElementById("input-salary").value
+            let department = document.getElementById("input-dept").value
+
+            var emp1 = new Employee(name, email, salary, department)
+
+            console.log(emp1)
+            emp1.calculateTax()
+
+            
+        })
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .main{
+            width: 50vw;
+            height: 50vh;
+            padding: 50px;
+            gap: 10 px;
+            background-color: antiquewhite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid red;
+        }
+        #employee-form{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+    </style>
+   
+
+</head>
+<body>
+    <div class="main">
+        <form id="employee-form">
+            <input id="input-name" placeholder="Enter Name Here" name="name" type="text">
+            <input id="input-email" placeholder="Enter Email" name="email" type="email">
+            <input id="input-dept" placeholder="Enter Department Here" name="name" type="text">
+            <label>Enter Date of Birth</label>
+            <input id="input-dob" type="date" name="dob" placeholder="Enter Date of Birth">
+            <input id="input-english" type="number" name="English" placeholder="Enter Marks for English">
+            <input id="input-math" type="number" name="Math" placeholder="Enter Marks for Math">
+            <input id="input-science" type="number" name="Science" placeholder="Enter Marks for Science">
+            <button id="input-submit" type="submit">Submit</button> 
+        </form>
+    </div>
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+     <script>
+
+        class Student{
+
+            constructor(name, email, department, dob, marks){
+                this.name = name,
+                this.email = email,
+                this.department = department,
+                this.dob = dob,
+                this.marks = marks
+            }
+
+            calculateTax() {
+                
+                let totalMarks = 0
+
+                for(let i=0; i<this.marks.length; i++){
+                    totalMarks = totalMarks + this.marks[i]
+                }
+
+                console.log("Total Marks are: " + totalMarks)
+                
+            }
+
+
+        }
+
+        let form = document.getElementById("employee-form");
+
+        form.addEventListener("submit", (e)=>{
+            e.preventDefault()
+            
+            let name = document.getElementById("input-name").value
+            let email = document.getElementById("input-email").value
+            let department = document.getElementById("input-dept").value
+            let dob = document.getElementById("input-dob").value
+            let englishMarks = Number(document.getElementById("input-english").value)
+            let mathMarks = Number(document.getElementById("input-math").value)
+            let scienceMarks = Number(document.getElementById("input-math").value)
+
+            var marks = [englishMarks, mathMarks, scienceMarks]
+  
+            var std1 = new Student(name, email, department, dob, marks)
+
+            console.log(std1)
+            std1.calculateTax()
+
+            
+        })
+
+
+    </script>
+</body>
+</html>

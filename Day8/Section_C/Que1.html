@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      #task-name {
+        padding-inline: 10px;
+        height: 1.5rem;
+        width: 60%;
+        text-align: center;
+      }
+      #task-description {
+        padding: 10px;
+        text-align: center;
+        text-decoration: wavy;
+        width: 80%;
+      }
+      #outer-input-div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 40vw;
+        padding: 10px;
+        gap: 10px;
+      }
+      #to-do {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40vw;
+        min-height: 30vh;
+        gap: 10px;
+        background-color: antiquewhite;
+        border: 1px solid rgb(115, 82, 38);
+        border-radius: 10px;
+      }
+      #submit-button {
+        width: 10rem;
+      }
+      #todo-list {
+        min-height: 70vh;
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding-top: 10px;
+      }
+      #todo-list-heading {
+        padding: 0px;
+        margin: 0;
+      }
+
+      .todo-cart {
+        border: 1px solid black;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(250, 255, 173);
+        border-radius: 5px;
+        width: 60%;
+      }
+      .todo-list-description {
+        width: fit-content;
+        text-align: center;
+      }
+      .todo-status {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        gap: 10px;
+      }
+      .todo-list-status {
+        font-size: larger;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="to-do">
+      <div id="outer-input-div">
+        <input
+          id="task-name"
+          placeholder="Enter Tast Name"
+          type="text"
+          value="DSA"
+        />
+        <textarea
+          id="task-description"
+          placeholder="Enter Tast Description"
+          type="text"
+          rows="5"
+          min-cols="50"
+        >
+Do the 3rd assignment aosyd iausyd asitd astd asytd as iuyasd ouyas d asdu asud asd</textarea
+        >
+        <div class="todo-status">
+          <p>Done</p>
+          <input type="checkbox" id="status" />
+        </div>
+        <button id="submit-button" type="submit">Submit</button>
+      </div>
+    </form>
+
+    <div id="todo-list">
+    </div>
+
+    <script>
+      var tasks = [];
+
+      class Task {
+        constructor(taskName, taskDescription, status) {
+          ((this.taskName = taskName),
+            (this.taskDescription = taskDescription),
+            (this.isDone = status));
+        }
+      }
+
+      var todo = document.getElementById("to-do");
+      todo.addEventListener("submit", (e)=> {
+        e.preventDefault();
+        var taskName = document.getElementById("task-name").value;
+        var taskDescription = document.getElementById("task-description").value;
+        var status = document.getElementById("status").checked;
+        var obj1 = new Task(taskName, taskDescription, status);
+        tasks.push(obj1);
+        renderList();
+      });
+
+      function deleteTask(index) {
+        tasks.splice(index, 1);
+        renderList();
+      }
+
+      function renderList() {
+        var todoList = document.getElementById("todo-list");
+
+        todoList.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+          htmlContent = `
+                <div class="todo-cart">
+                <H3 class="todo-list-heading">${task.taskName}</H3>
+                <p class="todo-list-description">${task.taskDescription}</p>
+                <div class="todo-status">
+                       <p>Status</p>
+                       <p class="todo-list-status">${task.isDone ? "Done" : "Due"}</p>
+                </div>
+                <div>
+                    <button class="delete-todo" onclick="deleteTask(${index})">Delete</button>
+                </div>
+                </div>
+                `;
+          todoList.innerHTML = todoList.innerHTML + htmlContent;
+        });
+      }
+    </script>
+  </body>
+</html>

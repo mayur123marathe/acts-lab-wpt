@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container{
+            width: 100px;
+            height: 100px;
+            background-color: aquamarine;
+        }
+        #select{
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="container"></div>
+    select option
+    <select id="select">
+        <option id="show" value="show">Show</option>
+        <option id="hide" value="hide">Hide</option>
+        <option id="toggle" value="toggle">Toggle</option>
+        <option id="fade-in" value="fadeIn">Fade In</option>
+        <option id="fade-out" value="fadeOut">Fade Out</option>
+        <option id="fade-toggle" value="fadeToggle">Fade Toggle</option>
+    </select>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+
+        $("#select").change(function(){
+            var op = $(this).val()
+            if(op == "show"){
+                $("#container").show()
+            }else if(op == "hide"){
+                $("#container").hide()
+            }
+            else if(op == "toggle"){
+                $("#container").toggle()
+            }else if(op == "fadeIn"){
+                $("#container").fadeIn()
+            }else if(op == "fadeOut"){
+                $("#container").fadeOut()
+            }else if(op == "fadeToggle"){
+                $("#container").fadeToggle()
+            }
+            $(this).val("");
+        })
+
+    </script>
+</body>
+</html>

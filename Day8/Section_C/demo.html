@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <div id="form">
+        <input id="name" placeholder="Name">
+    </div>
+    <button id="submit">Submit</button>
+    <div id="d-name"></div>
+
+
+    <script>
+        let nametag
+
+        var bt = document.getElementById("submit")
+
+        bt.addEventListener("click", function(){
+
+            nametag= document.getElementById("name").value
+            console.log(nametag)
+            render();
+        })
+
+        function render(){
+            var dName = document.getElementById("d-name")
+            console.log(dName)
+            dName.innerHTML = ""
+            dName.innerHTML = `<div class="d-name"> ${nametag}</div>`
+        }
+
+    </script>
+</body>
+</html>

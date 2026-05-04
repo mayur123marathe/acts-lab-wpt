@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+    <form id="movie-details">
+        <input id="movie-name">
+        <input id="actor-name">
+        <input id="release" type="date">
+        <div id="format-checkbox">
+            2d<input id="2d" type="checkbox" name="2D">
+            3d<input id="3d" type="checkbox" name="3D">
+            IMAX<input id="imax" type="checkbox" name="IMAX">
+        </div>
+        <div class="language-radio">
+            English<input id="end" type="radio" value="English">
+            Hindi<input id="hindi" type="radio" value="Hindi">
+            Marathi<input id="marathi" type="radio" value="Marathi">
+        </div>
+        <input id="show-time" type="time">
+        <button id="form-submit" type="submit">Submit</button>
+    </form>
+
+    <div id="">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Movie Name</th>
+                    <th scope="col">Actor</th>
+                    <th scope="col">Release</th>
+                    <th scope="col">Format</th>
+                    <th scope="col">Languages</th>
+                    <th scope="col">Time</th>
+                    
+                </tr>
+            </thead>
+            <tbody id="movie-details-table">
+
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+
+        var moviesArr = []
+
+        class Movie{
+            constructor(name, actor, release, format, movieFormat, movieLanguagaes, movieTime){
+                this.name=name,
+                this.actor = actor,
+                this.release = release,
+                this.format = format,
+                this.movieFormat = movieFormat,
+                this.movieLanguagaes = movieLanguagaes,
+                this.movieTime = movieTime
+            }
+        }
+
+        var movieDetails = $("#movie-details").submit((e)=>{
+            e.preventDefault();
+            var name = $("#movie-name").val()
+            var actor = $("#actor-name").val()
+            var release = $("#release").val()
+            var format = $("#format-checkbox input:checked")
+            var movieFormat = []
+            format.each(function(index, element){
+                movieFormat.push(element.name)
+            })
+            var language = $(".language-radio input:checked")
+            var movieLanguagaes = []
+            language.each(function(index, element){
+                movieLanguagaes.push(element.value)
+            })
+            var movieTime = $("#show-time").val()
+
+            var obj1 =new Movie(name, actor, release, format, movieFormat, movieLanguagaes, movieTime)
+            moviesArr.push(obj1)
+            renderTable()
+        })
+
+        function renderTable(){
+            var table = $("#movie-details-table").html()
+            table = ""
+            var tablehtml = ""
+            moviesArr.forEach((movie, index )=>{
+                tablehtml = tablehtml + `<tr>
+                                    <td>${movie.name}</td>
+                                    <td>${movie.actor}</td>
+                                    <td>${movie.release}</td>
+                                   <td>${movie.movieFormat}</td>
+                                    <td>${movie.movieLanguagaes}</td>
+                                    <td>${movie.movieTime}</td>
+                                    </tr>`
+            })
+            table = tablehtml
+            table = $("#movie-details-table").html(table)
+        }
+
+    </script>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
